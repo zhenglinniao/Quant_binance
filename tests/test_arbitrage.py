@@ -46,6 +46,22 @@ def test_open_long_arbitrage_when_spread_wide():
     GlobalState._reset()
 
 
+def test_open_short_arbitrage_when_spread_wide():
+    """Positive spread (future > spot) should trigger short arb"""
+    strategy = ArbitrageStrategy(
+        name="arb", interval=10.0, symbols=["BTCUSDT"],
+        open_spread=0.5, close_spread=0.1, max_position_usdt=50,
+    )
+    state = make_state(50000, 50300)
+    signals = strategy.calculate(state)
+    assert len(signals) == 2
+    assert signals[0].side == "BUY"
+    assert signals[0].exchange_type == "spot"
+    assert signals[1].side == "SELL"
+    assert signals[1].exchange_type == "um"
+    GlobalState._reset()
+
+
 def test_close_when_spread_narrow():
     strategy = ArbitrageStrategy(
         name="arb", interval=10.0, symbols=["BTCUSDT"],

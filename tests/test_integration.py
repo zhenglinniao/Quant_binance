@@ -1,6 +1,4 @@
-import asyncio
-import pytest
-from core.state import GlobalState
+from core.state import GlobalState, Balance
 from core.types import OrderSignal
 from risk.middleware import RiskMiddleware
 from execution.rate_limiter import RateLimiter, TokenBucket
@@ -8,7 +6,6 @@ from execution.rate_limiter import RateLimiter, TokenBucket
 
 def test_full_signal_flow():
     state = GlobalState.read()
-    from core.state import Balance
     state.balances["spot"] = Balance(total={"USDT": 1000.0}, locked={})
 
     risk = RiskMiddleware()

@@ -2,8 +2,6 @@ from __future__ import annotations
 import json
 import asyncio
 import logging
-from typing import Callable
-
 import aiohttp
 
 from core.state import GlobalState, OrderBook

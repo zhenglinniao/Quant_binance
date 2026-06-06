@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 import asyncio
 import uvloop
-import logging
 
 from utils.config import load_config
 from utils.logger import setup_logger
@@ -23,9 +22,9 @@ async def main():
     testnet = config["exchange"].get("testnet", True)
 
     executor = OrderManager(api_key, secret, testnet=testnet)
+    stream = MarketStream(symbols)
 
     strategy_configs = config.get("strategies", {})
-
     strategies = []
 
     if strategy_configs.get("grid", {}).get("enabled"):
@@ -33,7 +32,8 @@ async def main():
         strategies.append(GridStrategy(
             name="grid", interval=g.get("interval", 5),
             symbols=g.get("symbols", symbols),
-            upper_price=50000, lower_price=40000,
+            upper_price=g.get("upper_price", 50000),
+            lower_price=g.get("lower_price", 40000),
             grid_count=g.get("grid_count", 30),
             per_grid_usdt=g.get("per_grid_usdt", 10),
         ))
@@ -53,17 +53,22 @@ async def main():
         strategies.append(TrendStrategy(
             name="trend", interval=t.get("interval", 60),
             symbols=t.get("symbols", symbols),
+            fast_ema=t.get("fast_ema", 12),
+            slow_ema=t.get("slow_ema", 26),
+            rsi_period=t.get("rsi_period", 14),
             position_size_usdt=t.get("position_size_usdt", 10),
         ))
 
     logger.info(f"Starting QuantDinger with {len(strategies)} strategy(ies)")
 
-    tasks = [strategy_loop(s, executor) for s in strategies]
+    tasks = [stream.start()] + [strategy_loop(s, executor) for s in strategies]
 
     try:
         await asyncio.gather(*tasks)
     except KeyboardInterrupt:
         logger.info("Shutting down...")
+    finally:
+        stream.stop()
 
 
 if __name__ == "__main__":

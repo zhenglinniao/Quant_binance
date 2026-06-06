@@ -1,6 +1,6 @@
 from __future__ import annotations
 from dataclasses import dataclass, field
-from typing import Literal
+from typing import Any, Literal
 
 
 @dataclass
@@ -12,7 +12,7 @@ class OrderSignal:
     quantity: float
     exchange_type: Literal["spot", "um", "cm"]
     position_side: Literal["BOTH", "LONG", "SHORT"] | None = None
-    meta: dict = field(default_factory=dict)
+    meta: dict[str, Any] = field(default_factory=dict)
 
 
 @dataclass

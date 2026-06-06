@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 import asyncio
-import uvloop
+try:
+    import uvloop
+except ImportError:
+    uvloop = None
 
 from utils.config import load_config
 from utils.logger import setup_logger
@@ -72,5 +75,6 @@ async def main():
 
 
 if __name__ == "__main__":
-    uvloop.install()
+    if uvloop is not None:
+        uvloop.install()
     asyncio.run(main())

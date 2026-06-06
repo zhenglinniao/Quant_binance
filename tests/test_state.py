@@ -39,3 +39,4 @@ def test_state_update():
         ask_price=50010.0, ask_qty=2.0, update_id=1, timestamp=0.0,
     )
     assert state.books["BTCUSDT"].bid_price == 50000.0
+    GlobalState._reset()

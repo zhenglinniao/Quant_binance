@@ -3,12 +3,13 @@ from core.state import GlobalState
 from core.types import OrderSignal
 
 
-def test_no_signal_without_klines():
+def test_no_signal_without_book():
     strategy = TrendStrategy(
         name="trend", interval=60.0, symbols=["BTCUSDT"],
         fast_ema=12, slow_ema=26, rsi_period=14,
         position_size_usdt=10,
     )
+    GlobalState._reset()
     state = GlobalState.read()
     signals = strategy.calculate(state)
     assert len(signals) == 0
@@ -27,6 +28,7 @@ def test_config_params():
 
 def test_entry_signal_with_book_data():
     from core.state import OrderBook, Balance
+    GlobalState._reset()
     strategy = TrendStrategy(
         name="trend", interval=60.0, symbols=["BTCUSDT"],
         position_size_usdt=10,

@@ -19,7 +19,11 @@ def test_order_book_creation():
     )
     assert book.symbol == "BTCUSDT"
     assert book.bid_price == 50000.0
+    assert book.bid_qty == 1.5
     assert book.ask_price == 50010.0
+    assert book.ask_qty == 2.0
+    assert book.update_id == 1
+    assert book.timestamp == 1234567890.0
 
 
 def test_balance_free():

@@ -1,0 +1,57 @@
+exchange:
+  api_key: ""
+  secret: ""
+  testnet: true
+
+spot:
+  enabled: true
+
+futures:
+  um_enabled: true
+  cm_enabled: false
+
+symbols:
+  - BTCUSDT
+  - ETHUSDT
+
+strategies:
+  grid:
+    enabled: true
+    symbols: [BTCUSDT]
+    upper_pct: 1.05
+    lower_pct: 0.95
+    grid_count: 30
+    per_grid_usdt: 10
+    interval: 5
+
+  arbitrage:
+    enabled: true
+    symbols: [BTCUSDT]
+    open_spread: 0.5
+    close_spread: 0.1
+    max_position_usdt: 50
+    interval: 10
+
+  trend:
+    enabled: true
+    symbols: [BTCUSDT, ETHUSDT]
+    fast_ema: 12
+    slow_ema: 26
+    rsi_period: 14
+    interval: 60
+    position_size_usdt: 10
+
+fees:
+  spot_maker: 0.001
+  spot_taker: 0.001
+  um_maker: 0.0002
+  um_taker: 0.0004
+  cm_maker: 0.0001
+  cm_taker: 0.0005
+  use_bnb_discount: false
+
+risk:
+  max_position_pct: 20
+  min_trade_interval: 5
+  max_daily_loss_pct: 5
+  max_daily_trades: 200

@@ -3,3 +3,10 @@ __pycache__/
 .env
 config.yaml
 .superpowers/
+.claude/
+.pytest_cache/
+*.log
+node_modules/
+dist/
+.vite/
+*.egg-info/

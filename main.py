@@ -25,7 +25,8 @@ async def main():
     testnet = config["exchange"].get("testnet", True)
 
     executor = OrderManager(api_key, secret, testnet=testnet)
-    stream = MarketStream(symbols)
+    rest_base = "https://testnet.binance.vision" if testnet else "https://api.binance.com"
+    stream = MarketStream(symbols, rest_base=rest_base)
 
     strategy_configs = config.get("strategies", {})
     strategies = []

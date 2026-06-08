@@ -162,7 +162,7 @@ def test_engine_with_trend_strategy():
     from strategies.trend import TrendStrategy
 
     GlobalState._reset()
-    klines = SyntheticDataGenerator.generate(start_price=50000, days=3, interval_minutes=60)
+    klines = SyntheticDataGenerator.generate(start_price=50000, days=60, interval_minutes=60)
     feed = DataFeed(klines)
     strategy = TrendStrategy(
         name="trend", interval=60, symbols=["BTCUSDT"],

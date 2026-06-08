@@ -1,0 +1,19 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #0f0f1a; color: #e0e0e0; font-family: 'Segoe UI', system-ui, sans-serif; }
+.app { display: flex; flex-direction: column; min-height: 100vh; }
+.nav { display: flex; align-items: center; gap: 1.5rem; padding: 0 2rem; height: 48px; background: #1a1a2e; border-bottom: 1px solid #2a2a4a; }
+.nav-brand { font-weight: 700; color: #e94560; margin-right: 1rem; font-size: 1.1rem; }
+.nav-link { color: #888; text-decoration: none; font-size: 0.9rem; padding: 4px 0; border-bottom: 2px solid transparent; }
+.nav-link.active, .nav-link.router-link-active { color: #e94560; border-bottom-color: #e94560; }
+.nav-status { margin-left: auto; font-size: 0.8rem; color: #4ecca3; }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; }
+.dot.running { background: #4ecca3; }
+.dot.warn { background: #f0c040; }
+.main { flex: 1; padding: 1.5rem 2rem; }
+.card { background: #1a1a2e; border-radius: 10px; padding: 1.25rem; border: 1px solid #2a2a4a; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 1.5rem; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #2a2a4a; font-size: 0.9rem; }
+th { color: #666; font-weight: 500; }
+.text-green { color: #4ecca3; }
+.text-red { color: #ff6b6b; }

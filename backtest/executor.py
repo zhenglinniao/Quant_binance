@@ -12,11 +12,12 @@ logger = logging.getLogger("quantdinger.backtest")
 class SimulatedExecutor:
     """Simulates order execution for backtesting — no real API calls."""
 
-    def __init__(self, initial_balance: float = 1000.0) -> None:
+    def __init__(self, initial_balance: float = 1000.0, allow_short: bool = False) -> None:
         self.initial_balance = initial_balance
         self.balance = initial_balance
         self.positions: dict[str, float] = {}
         self.trades: list[dict] = []
+        self.allow_short = allow_short
         self.fee_rates = {
             "spot": {"maker": 0.001, "taker": 0.001},
             "um": {"maker": 0.0002, "taker": 0.0004},
@@ -65,13 +66,14 @@ class SimulatedExecutor:
             self.positions[signal.symbol] = self.positions.get(signal.symbol, 0.0) + signal.quantity
         else:
             current = self.positions.get(signal.symbol, 0.0)
-            if signal.quantity > current:
+            if signal.quantity > current and not self.allow_short:
                 return Result(ok=False, reason="insufficient_position")
             self.positions[signal.symbol] = current - signal.quantity
             self.balance += cost - fee
 
+        kline = self._current_kline.get(signal.symbol)
         trade = {
-            "timestamp": time.time(),
+            "timestamp": kline.timestamp if kline else time.time(),
             "symbol": signal.symbol,
             "side": signal.side,
             "price": price,
